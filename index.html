@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 35th Birthday Brother!</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #fff0f5; font-family: 'Segoe UI', sans-serif; margin: 0; overflow-x: hidden; }
+        .card { text-align: center; background: white; padding: 30px; border-radius: 30px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); width: 90%; max-width: 400px; transition: 0.5s; position: relative; z-index: 10; }
+        
+        #photo { width: 100%; border-radius: 20px; transition: transform 0.5s ease; }
+        .animate-photo { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        
+        .cake { font-size: 60px; margin: 20px 0; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        button { padding: 12px 25px; background: #ff4d6d; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: bold; margin: 5px; }
+        button:hover { background: #ff1a4a; transform: scale(1.05); }
+        
+        /* Hearts & Balloons Animation */
+        .ani-element { position: fixed; top: -50px; font-size: 24px; animation: fall linear infinite; z-index: 1; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+        
+        .extra-photos { display: none; margin-top: 20px; }
+        .extra-photos img { width: 45%; border-radius: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="animation-layer"></div>
+
+    <div class="card">
+        <h1>සුබ 35 වැනි උපන්දිනයක් වේවා අයියේ! 🎂</h1>
+        <img src="Birthday Boy.jpg" id="photo" alt="Birthday Photo">
+        <div class="cake">🍰</div>
+        <p id="message">ලොකු අයියේ, මේ විශේෂ දවසේ ඔයාට හැමදේම සාර්ථක වෙන්න කියලා ප්‍රාර්ථනා කරනවා!</p>
+        
+        <audio controls autoplay loop>
+            <source src="happy-birthday-song-upan-dinaya-ada-obage-centigradz.mp3" type="audio/mpeg">
+        </audio>
+        
+        <br><br>
+        <button id="surpriseBtn" onclick="surprise()">Surprise Click කරන්න!</button>
+        
+        <div id="extraSection" style="display:none;">
+            <button onclick="showMore()">Another Surprise!</button>
+        </div>
+
+        <div id="extraPhotos" class="extra-photos">
+            <img src="Image 01.jpeg">
+            <img src="Image 2.jpeg">
+            <p>අපේ පවුලේ ලොකුම වස්තුව අදට වයස 35යි! අපිට හැමදාම හයියක් වුණු මගේ ලොකු අයියේ, ඔයාට සුබම සුබ උපන්දිනයක් වේවා! මේ අවුරුද්ද ඔයාගේ ජීවිතේ සාර්ථකම සහ සතුටුම අවුරුද්ද වෙන්න කියලා අපි හැමෝම ප්‍රාර්ථනා කරනවා. We love you so much! ❤️✨❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Hearts & Balloons Animation
+        function createElements() {
+            const symbols = ['❤️', '🎈', '🎉', '✨'];
+            for(let i=0; i<25; i++) {
+                let div = document.createElement('div');
+                div.className = 'ani-element';
+                div.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+                div.style.left = Math.random()*100 + 'vw';
+                div.style.animationDuration = (Math.random()*3 + 3) + 's';
+                document.getElementById('animation-layer').appendChild(div);
+            }
+        }
+        createElements();
+
+        function surprise() {
+            document.getElementById('message').innerHTML = "<strong>අද ඔයාගේ ජීවිතේ තවත් ලස්සන අවුරුද්දක ආරම්භය. මගේ ලොකු අයියා විදියට ඔයා මට දුන්න ආදරේට, මාව ආරක්ෂා කරපු හැම මොහොතකටම ගොඩක් ස්තූතියි. Always remember, I am always here for you. Love you so much, ලොකු අයියේ! ❤️";
+            document.getElementById('photo').classList.add('animate-photo');
+            document.getElementById('surpriseBtn').style.display = 'none';
+            document.getElementById('extraSection').style.display = 'block';
+            alert("Happy Birthday to my lovely Brother! ❤️");
+        }
+
+        function showMore() {
+            document.getElementById('extraPhotos').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
